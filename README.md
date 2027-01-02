@@ -19,10 +19,16 @@ OPENAI_API_KEY=...
 OPENROUTER_API_KEY=...
 ```
 
-Set `PROVIDER` in `app.py` to `"openai"` or `"openrouter"`, then run:
+Start the API:
 
 ```bash
-python main.py
+uvicorn api:api --reload
 ```
 
-The guest id is hardcoded in `app.py` via `CUSTOMER_ID` (selected from `GUESTS`: `guest_1`, `guest_2`, `guest_3`). It is used as both `customer_id` and the LangGraph `thread_id`.
+## Endpoints
+
+- `POST /login` body `{"user_id": "..."}` (optional) -> sets `session_id` cookie, returns `{"session_id": ...}`.
+- `POST /chat` body `{"message": "..."}` (session_id via cookie or body) -> `{"type": "message"|"interrupt", "content": ..., "session_id": ...}`.
+- `POST /resume` body `{"answer": "..."}` -> resumes the confirmation interrupt, same response shape.
+
+`session_id` is resolved from the request body, then the cookie, then a new guest session.

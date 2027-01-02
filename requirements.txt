@@ -1,5 +1,7 @@
+fastapi
 langchain
 langchain-openai
 langgraph
 pydantic
 python-dotenv
+uvicorn

@@ -1,7 +1,9 @@
 import app
 import sessions
 
-session = sessions.new_session()
+user_id = input("User id (leave blank for guest): ").strip() or None
+session_id = sessions.authenticate(user_id)
+session = sessions.new_session(session_id)
 
 while True:
     user_input = input("\nCustomer: ")
