@@ -2,6 +2,7 @@ import json
 import os
 from typing import Annotated, Literal
 
+from dotenv import load_dotenv
 from langchain_core.messages import SystemMessage
 from langchain_openai import ChatOpenAI
 from langgraph.checkpoint.memory import InMemorySaver
@@ -12,7 +13,11 @@ from typing_extensions import TypedDict
 
 from tools import TOOLS
 
-if os.environ.get("OPENROUTER_API_KEY"):
+load_dotenv()
+
+PROVIDER = "openai"  # "openai" or "openrouter"
+
+if PROVIDER == "openrouter":
     llm = ChatOpenAI(
         base_url="https://openrouter.ai/api/v1",
         api_key=os.environ["OPENROUTER_API_KEY"],
