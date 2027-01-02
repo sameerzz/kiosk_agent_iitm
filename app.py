@@ -3,12 +3,13 @@ import os
 from typing import Annotated, Literal
 
 from dotenv import load_dotenv
-from langchain_core.messages import SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode
+from langgraph.types import Command
 from typing_extensions import TypedDict
 
 from tools import TOOLS
@@ -159,5 +160,28 @@ def initial_state(customer_id: str) -> KioskState:
     }
 
 
-def run_turn(payload, config):
-    return graph.invoke(payload, config=config)
+GUESTS = ["guest_1", "guest_2", "guest_3"]
+CUSTOMER_ID = GUESTS[0]
+
+
+def new_session():
+    customer_id = CUSTOMER_ID
+    session_id = customer_id
+    return {
+        "customer_id": customer_id,
+        "session_id": session_id,
+        "config": {"configurable": {"thread_id": session_id}},
+        "state": initial_state(customer_id),
+        "started": False,
+    }
+
+
+def run_turn(session, user_input=None, resume=None):
+    if resume is not None:
+        payload = Command(resume=resume)
+    else:
+        human = HumanMessage(content=user_input)
+        payload = ({**session["state"], "messages": [human]}
+                   if not session["started"] else {"messages": [human]})
+        session["started"] = True
+    return graph.invoke(payload, config=session["config"])

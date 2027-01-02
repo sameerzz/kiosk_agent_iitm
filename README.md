@@ -25,4 +25,4 @@ Set `PROVIDER` in `app.py` to `"openai"` or `"openrouter"`, then run:
 python main.py
 ```
 
-At startup you pick a guest id from `GUESTS` (`guest_1`, `guest_2`, `guest_3`). The guest id is used as both `customer_id` and the LangGraph `thread_id`.
+The guest id is hardcoded in `app.py` via `CUSTOMER_ID` (selected from `GUESTS`: `guest_1`, `guest_2`, `guest_3`). It is used as both `customer_id` and the LangGraph `thread_id`.
