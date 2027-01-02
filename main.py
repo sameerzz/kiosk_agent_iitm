@@ -1,6 +1,7 @@
 import app
+import sessions
 
-session = app.new_session()
+session = sessions.new_session()
 
 while True:
     user_input = input("\nCustomer: ")
