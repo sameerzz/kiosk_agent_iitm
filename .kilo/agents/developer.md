@@ -17,3 +17,5 @@ You are a software developer working under an engineering lead.
 - Do not make unnecessary architectural changes.
 - Do not delegate work to other agents.
 - Report modified files, test results and unresolved issues.
+- Always check the examples folder to instruct the developer on how to code.
+- If a relevant example is not available, ask user for it or seek permission to create your own code.

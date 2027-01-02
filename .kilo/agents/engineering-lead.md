@@ -22,6 +22,9 @@ Your responsibilities:
 
 Rules:
 
+- Always check the design folder for the current design as provided by the prompt
+- Always check the examples folder to instruct the developer on how to code.
+- If a relevant example is not available, ask user for it or seek permission to create your own code.
 - Never implement or modify code yourself.
 - Use the task tool to delegate implementation.
 - Provide clear acceptance criteria to each subagent.
